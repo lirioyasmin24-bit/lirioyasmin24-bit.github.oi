@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TechStore</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+}
+
+header {
+  background: #0d1b2a;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  background: #1b263b;
+  padding: 10px;
+}
+
+nav input {
+  padding: 8px;
+  width: 200px;
+  border-radius: 5px;
+  border: none;
+}
+
+nav select {
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.container {
+  padding: 20px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TechStore 💻</h1>
+  <p>Tu catálogo tecnológico</p>
+</header>
+
+<nav>
+  <input type="text" id="search" placeholder="Buscar producto...">
+  
+  <select id="category">
+    <option value="all">Todas las categorías</option>
+    <option value="celulares">Celulares</option>
+    <option value="audio">Audio</option>
+    <option value="computo">Computo</option>
+  </select>
+</nav>
+
+<div class="container">
+  <div class="products" id="productList">
+
+    <div class="card" data-category="celulares">
+      <img src="https://via.placeholder.com/200">
+      <h3>iPhone 13</h3>
+      <p>Marca: Apple</p>
+      <p class="price">L. 18,000</p>
+    </div>
+
+    <div class="card" data-category="audio">
+      <img src="https://via.placeholder.com/200">
+      <h3>Audífonos Bluetooth</h3>
+      <p>Marca: Sony</p>
+      <p class="price">L. 1,200</p>
+    </div>
+
+    <div class="card" data-category="computo">
+      <img src="https://via.placeholder.com/200">
+      <h3>Laptop Gamer</h3>
+      <p>Marca: Asus</p>
+      <p class="price">L. 25,000</p>
+    </div>
+
+    <div class="card" data-category="computo">
+      <img src="https://via.placeholder.com/200">
+      <h3>Teclado Mecánico</h3>
+      <p>Marca: Redragon</p>
+      <p class="price">L. 900</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+const products = document.querySelectorAll(".card");
+
+function filterProducts() {
+  const searchText = searchInput.value.toLowerCase();
+  const category = categorySelect.value;
+
+  products.forEach(product => {
+    const name = product.querySelector("h3").textContent.toLowerCase();
+    const productCategory = product.getAttribute("data-category");
+
+    const matchesSearch = name.includes(searchText);
+    const matchesCategory = category === "all" || productCategory === category;
+
+    if (matchesSearch && matchesCategory) {
+      product.style.display = "block";
+    } else {
+      product.style.display = "none";
+    }
+  });
+}
+
+searchInput.addEventListener("input", filterProducts);
+categorySelect.addEventListener("change", filterProducts);
+</script>
+
+</body>
+</html>
